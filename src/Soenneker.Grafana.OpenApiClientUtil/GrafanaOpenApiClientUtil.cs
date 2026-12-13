@@ -18,9 +18,10 @@ public sealed class GrafanaOpenApiClientUtil : IGrafanaOpenApiClientUtil
 
     public GrafanaOpenApiClientUtil(IGrafanaOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<GrafanaOpenApiClient>(async token =>
+        _client = new AsyncSingleton<GrafanaOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IGrafanaOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 

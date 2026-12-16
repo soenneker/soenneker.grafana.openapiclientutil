@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Grafana.HttpClients" Version="11.0.201" />
+        <PackageReference Include="Soenneker.Grafana.HttpClients" Version="11.0.202" />
         <PackageReference Include="Soenneker.Grafana.OpenApiClient" Version="11.0.97" />
     </ItemGroup>
 </Project>

@@ -14,6 +14,7 @@ namespace Soenneker.Grafana.OpenApiClientUtil;
 /// <inheritdoc cref="IGrafanaOpenApiClientUtil" />
 public sealed class GrafanaOpenApiClientUtil : IGrafanaOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<GrafanaOpenApiClient> _client;
 
     public GrafanaOpenApiClientUtil(IGrafanaOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class GrafanaOpenApiClientUtil : IGrafanaOpenApiClientUtil
             var clientProvider = (IGrafanaOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new GrafanaOpenApiClient(requestAdapter);
         });
